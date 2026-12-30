@@ -217,6 +217,11 @@ class WindSpeedDSDataset(HelioNetCDFDataset):
         base_dictionary, metadata = super().__getitem__(idx=idx)
 
         # We now add the wind speed label
+        # The base timestamps_targets field refers to SDO frames. Wind
+        # observations can fall slightly after the nominal forecast time.
+        metadata["timestamps_wind"] = np.array(
+            [self.df_valid_indices["ds_index"].iloc[idx].to_datetime64()]
+        )
         target = torch.tensor(self.df_valid_indices.iloc[idx]["V"])
         # if self.ds_normalize and not unscale:
         #     target = self.__scale__(target)

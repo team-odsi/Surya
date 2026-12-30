@@ -161,7 +161,7 @@ def infer_single_sample(
 
                 ground_truth = batch["target"].item()
                 timestamps_input = metadata["timestamps_input"]
-                timestamps_targets = metadata["timestamps_targets"]
+                timestamps_targets = metadata["timestamps_wind"]
                 
                 # Convert numpy datetime64 to readable string format
                 timestamps_input_str = np.datetime_as_string(timestamps_input, unit='m')[0][0]
